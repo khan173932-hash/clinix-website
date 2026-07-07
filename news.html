@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Health Tips — Clinix Plus Medicine Superstore</title>
+  <meta name="description" content="Health tips, medicine guides and company news from Clinix Plus — Pakistan's leading pharmacy chain. Practical advice from pharmacists on seasonal health, medicine safety and family wellness.">
+  <meta name="keywords" content="health tips Pakistan, medicine guide, dengue prevention, medicine storage summer, blood pressure monitoring, Clinix news, pharmacy health blog Pakistan">
+  <link rel="canonical" href="https://clinix.com.pk/news">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="News &amp; Health Tips — Clinix Plus">
+  <meta property="og:description" content="Practical health advice from Clinix pharmacists, plus the latest company news.">
+  <meta property="og:image" content="images/hero-2.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='8' fill='white' stroke='%23E02B32' stroke-width='3'/%3E%3Cpath d='M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8z' fill='%23E02B32'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Clinix — The Medicine Superstore">
+        <svg class="brand-cross" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="#fff" stroke="#E02B32" stroke-width="3"/>
+          <path d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8z" fill="#E02B32"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">CLINIX</span>
+          <span class="brand-tag">THE MEDICINE SUPERSTORE</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="news.html" class="active">News</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="branches.html" class="btn btn-primary btn-sm">Find a Branch</a>
+        <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Health Hub</span>
+      <h1 data-reveal style="--d:.1s">News &amp; health tips from our pharmacists</h1>
+      <p class="lead" data-reveal style="--d:.2s">Practical, trustworthy advice for everyday health — plus the latest from the Clinix network.</p>
+    </div>
+  </section>
+
+  <!-- ============ ARTICLES ============ -->
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <div class="news-filter" data-reveal id="newsFilter">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="health">Health Tips</button>
+        <button class="chip" data-cat="seasonal">Seasonal</button>
+        <button class="chip" data-cat="medicine">Medicine Safety</button>
+        <button class="chip" data-cat="company">Company News</button>
+      </div>
+
+      <div id="featuredWrap" data-reveal></div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="newsletter-box" data-reveal>
+        <span class="eyebrow" style="justify-content:center">Stay Healthy, Stay Informed</span>
+        <h2 style="font-size:clamp(24px,3vw,34px);margin-top:14px">Get health tips in your inbox</h2>
+        <p style="margin-top:12px">One short, useful email a month. No spam — just practical advice from our pharmacists.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ READER MODAL ============ -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true">
+    <div class="reader-backdrop" id="readerBackdrop"></div>
+    <div class="reader-panel">
+      <button class="reader-close" id="readerClose" aria-label="Close article">✕</button>
+      <div class="reader-hero"><img id="readerImg" src="" alt=""></div>
+      <div class="reader-body">
+        <div class="post-meta"><span class="post-tag" id="readerTag"></span><span id="readerDate"></span></div>
+        <h2 id="readerTitle"></h2>
+        <div class="article-text" id="readerText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <img class="footer-logo" src="images/logo.png" alt="Clinix — The Medicine Superstore">
+          <p>The leading chain of retail pharmacies in Pakistan. Quality medicines, wellness products and expert care — in 22 cities and growing.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/Clinix.com.pk/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></a>
+            <a href="https://www.instagram.com/Clinix.com.pk/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.7a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+            <a href="https://www.linkedin.com/company/clinix-private-limited/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 21H3.3V8.6h3.6V21zM5.1 7A2.1 2.1 0 1 1 5 2.8 2.1 2.1 0 0 1 5.1 7zM21 21h-3.6v-6c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.3-.1.2-.1.6-.1.9V21H10s.1-10.2 0-11.2h3.6v1.6c.5-.7 1.3-1.8 3.3-1.8 2.4 0 4.1 1.5 4.1 4.9V21z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="news.html">News &amp; Health Tips</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>For Partners</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html?subject=franchise">Franchise Inquiry</a></li>
+            <li><a href="careers.html#roles">Open Positions</a></li>
+            <li><a href="careers.html#growth">Training Program</a></li>
+            <li><a href="news.html">Company News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Head Office</h4>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 153 Main Multan Road, Allama Iqbal Town, Near Shahnoor Studios, Lahore</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg> <a href="tel:+924237813372">+92 42 37813372</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4c-1.5 0-2.9-.4-4.1-1L3 20l1.2-5.3a8.4 8.4 0 1 1 16.8-3.2z"/></svg> <a href="https://wa.me/923213744533">+92 321 3744533 (WhatsApp)</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> <a href="mailto:help@clinix.com.pk">help@clinix.com.pk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="year"></span> Clinix (Private) Limited. All rights reserved.</span>
+        <span>The Medicine Superstore — Pakistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating button -->
+  <a class="wa-fab" href="https://wa.me/923213744533?text=Hello%20Clinix!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="wa-tip">Order via WhatsApp</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ================= Articles (original content written for Clinix) ================= */
+    const CAT_LABELS = { health: 'Health Tips', seasonal: 'Seasonal', medicine: 'Medicine Safety', company: 'Company News' };
+    const ARTICLES = [
+      {
+        cat: 'company', featured: true,
+        img: 'images/hero-3.jpg',
+        date: 'July 2026',
+        title: 'Clinix keeps growing: 68 branches across 22 cities — and counting',
+        excerpt: 'From a single community pharmacy to one of Pakistan\'s largest retail pharmacy networks, here\'s how Clinix is bringing quality healthcare closer to every neighbourhood.',
+        body: [
+          'What started as one community-focused pharmacy has grown into a network of 68 branches spread across 22 cities of Pakistan — from Lahore and Faisalabad to Sialkot, Sargodha and Islamabad.',
+          'Every new Clinix branch follows the same promise: genuine medicines sourced through licensed distributors, trained staff behind every counter, and modern, clean stores designed around the customer. Several branches, including our Jinnah Pharmacy opposite Jinnah Hospital in Lahore, operate 24/7 so families are never left without access to medicines in an emergency.',
+          'Growth for us is not just about numbers. Each branch creates local jobs, feeds into our structured employee training program, and gives another neighbourhood a pharmacy it can rely on.',
+          'Interested in bringing Clinix to your city? We are actively expanding through franchising — visit our Contact page and select "Franchise Inquiry" to start the conversation.'
+        ]
+      },
+      {
+        cat: 'seasonal',
+        img: 'images/hero-1.jpg',
+        date: 'June 2026',
+        title: 'Dengue season is here: 6 practical steps to protect your family',
+        excerpt: 'Monsoon months bring a spike in dengue cases across Punjab. A few simple habits at home can dramatically cut your family\'s risk.',
+        body: [
+          'Dengue is spread by Aedes mosquitoes that breed in clean, standing water — often inside our own homes. The most effective protection is removing their breeding grounds.',
+          'Empty and scrub water containers, planters, coolers and buckets at least once a week. Mosquito eggs stick to container walls, so scrubbing matters as much as emptying.',
+          'Use mosquito repellent on exposed skin during early morning and late afternoon, when Aedes mosquitoes are most active. Dress children in long sleeves for school and play.',
+          'Install or repair window screens, and use bed nets for daytime naps — especially for infants and the elderly.',
+          'If someone in your home develops high fever with severe headache, pain behind the eyes, or muscle and joint pain, see a doctor promptly and avoid self-medicating. Never take aspirin or ibuprofen for suspected dengue, as they can increase bleeding risk — paracetamol is the safer choice for fever, in consultation with your doctor.',
+          'Your nearest Clinix pharmacist can guide you on repellents, paracetamol dosing and ORS use during recovery.'
+        ]
+      },
+      {
+        cat: 'medicine',
+        img: 'images/hero-2.jpg',
+        date: 'June 2026',
+        title: 'Storing medicines in Pakistani summers: what heat does to your tablets',
+        excerpt: 'Temperatures above 40°C can degrade many common medicines. Here\'s how to store them safely when the mercury rises.',
+        body: [
+          'Most tablets and capsules are formulated to be stored below 25–30°C. In a Pakistani summer, a kitchen shelf or a car glovebox can easily cross 45°C — enough to degrade some medicines and reduce their effectiveness.',
+          'Keep medicines in the coolest, driest room of your house, away from direct sunlight and away from the kitchen and bathroom, where heat and humidity swing the most.',
+          'Insulin, certain eye drops, and some syrups and injections need refrigeration (usually 2–8°C). During load-shedding, keep the fridge door closed; a well-sealed fridge holds a safe temperature for several hours. For long outages, ask your pharmacist whether your specific medicine needs a cold pack.',
+          'Never leave medicines in a parked car, and don\'t transfer tablets out of their original blister packs — the foil protects them from moisture and light.',
+          'Check for warning signs: tablets that crumble or change colour, capsules that stick together, or syrups that separate. When in doubt, bring the medicine to any Clinix branch and ask our pharmacist before taking it.'
+        ]
+      },
+      {
+        cat: 'health',
+        img: 'images/who-we-are.png',
+        date: 'May 2026',
+        title: 'Checking blood pressure at home? Do these 5 things for an accurate reading',
+        excerpt: 'Home BP monitors are only as good as the technique. Small mistakes can swing readings by 10–20 points.',
+        body: [
+          'Home monitoring is one of the best tools for managing hypertension — but technique matters enormously.',
+          'Rest for five minutes before measuring. Sit in a chair with your back supported, feet flat on the floor, and legs uncrossed. Crossed legs alone can raise a reading by several points.',
+          'Support your arm on a table so the cuff is at heart level. A dangling arm reads artificially high.',
+          'Avoid tea, coffee, smoking and exercise for 30 minutes beforehand, and measure with an empty bladder.',
+          'Take two readings a minute apart, morning and evening, and record them. A single high reading means little — trends over days are what your doctor needs.',
+          'Use a properly sized cuff: too small reads high, too large reads low. If your monitor\'s numbers seem inconsistent, bring the device to a Clinix branch — our staff can help you check it against a calibrated reading and choose the right cuff size.'
+        ]
+      },
+      {
+        cat: 'medicine',
+        img: 'images/mission.png',
+        date: 'May 2026',
+        title: 'Antibiotics are not for flu: what every family should know',
+        excerpt: 'Taking antibiotics for viral infections doesn\'t just fail to help — it builds resistance that makes future infections harder to treat.',
+        body: [
+          'Colds, flu and most sore throats are caused by viruses. Antibiotics kill bacteria — they do nothing against viruses, and taking them "just in case" harms you and your community.',
+          'Every unnecessary course of antibiotics teaches bacteria in your body to survive them. This is antibiotic resistance, and Pakistan has some of the highest resistance rates in the world. When you later face a genuine bacterial infection, the medicines may simply not work.',
+          'Never buy antibiotics without a prescription, never stop a prescribed course halfway, and never share leftover antibiotics with family members.',
+          'For viral illnesses, focus on rest, fluids and fever control with paracetamol. See a doctor if fever persists beyond three days, breathing becomes difficult, or symptoms suddenly worsen.',
+          'Clinix pharmacists dispense antibiotics against valid prescriptions and are always available to explain how to complete your course correctly.'
+        ]
+      },
+      {
+        cat: 'seasonal',
+        img: 'images/hero-1.jpg',
+        date: 'April 2026',
+        title: 'Beat the heat: preventing dehydration and heatstroke this summer',
+        excerpt: 'Heatstroke kills — and it\'s largely preventable. Know the warning signs and keep your family safe when temperatures soar.',
+        body: [
+          'When temperatures cross 40°C, the body can lose fluids faster than thirst tells you to replace them. Children, outdoor workers and the elderly are most at risk.',
+          'Drink water regularly through the day — don\'t wait for thirst. During intense heat, ORS or homemade lassi and lemon water with a pinch of salt help replace lost electrolytes better than plain water alone.',
+          'Plan outdoor work and errands before 11am or after 5pm. If you must be out midday, seek shade, wear light-coloured loose clothing and cover your head.',
+          'Learn the red flags of heatstroke: confusion, hot dry skin with no sweating, rapid pulse, and body temperature above 40°C. This is a medical emergency — move the person to shade, cool them with wet cloths, and get to a hospital immediately.',
+          'Mild heat exhaustion — heavy sweating, weakness, dizziness, headache — responds to rest in a cool place and steady rehydration with ORS, available at every Clinix branch.'
+        ]
+      },
+      {
+        cat: 'health',
+        img: 'images/hero-2.jpg',
+        date: 'April 2026',
+        title: 'Living well with diabetes: daily foot care in 3 minutes',
+        excerpt: 'Foot complications are among the most common — and most preventable — problems in diabetes. A short daily routine goes a long way.',
+        body: [
+          'High blood sugar can reduce sensation in the feet, which means small injuries go unnoticed and can become serious. A three-minute daily routine prevents most problems.',
+          'Check both feet every day — tops, soles and between the toes. Look for cuts, blisters, redness, swelling or cracked skin. Use a mirror or ask a family member for the soles.',
+          'Wash feet daily with lukewarm (never hot) water, dry thoroughly especially between toes, and moisturise the tops and soles — but not between the toes, where trapped moisture invites fungal infection.',
+          'Never walk barefoot, even at home. Choose well-fitting shoes and check inside them before wearing.',
+          'Cut nails straight across, not curved into the corners, to avoid ingrown nails.',
+          'See a doctor promptly for any wound that doesn\'t begin healing within a couple of days. Your Clinix pharmacist can help you choose suitable moisturisers, dressings and glucose monitoring supplies.'
+        ]
+      },
+      {
+        cat: 'company',
+        img: 'images/hero-3.jpg',
+        date: 'March 2026',
+        title: 'Order on WhatsApp: your prescription, packed and ready for pickup',
+        excerpt: 'Skip the wait. Send us your prescription on WhatsApp and collect your medicines from your nearest branch — ready when you arrive.',
+        body: [
+          'Clinix now accepts orders over WhatsApp at +92 321 3744533. Send a clear photo of your prescription, your name, and the branch where you\'d like to collect.',
+          'Our team confirms availability and price, prepares your order, and messages you when it\'s ready for pickup — so you spend seconds at the counter instead of minutes in a queue.',
+          'For repeat medications, save your prescription in the chat and simply message "repeat" each month. Our pharmacists will flag when a prescription needs renewing by your doctor.',
+          'It\'s the fastest way to handle monthly medicines for parents and grandparents — and it works from any of our 68 branches across 22 cities.'
+        ]
+      },
+      {
+        cat: 'health',
+        img: 'images/who-we-are.png',
+        date: 'March 2026',
+        title: 'Children\'s vitamins: helpful supplement or expensive habit?',
+        excerpt: 'Walk down any pharmacy aisle and you\'ll find dozens of children\'s multivitamins. Here\'s an honest guide to when they actually help.',
+        body: [
+          'A child eating a reasonably varied diet — roti or rice, dal or meat, seasonal fruit and vegetables, milk or yogurt — usually gets the vitamins they need from food. For these children, a daily multivitamin mostly produces expensive urine.',
+          'Supplements genuinely help in specific situations: picky eaters with very restricted diets, children recovering from illness, diagnosed deficiencies (iron and vitamin D are the most common in Pakistan), and children on certain long-term medications.',
+          'Vitamin D deserves special mention — deficiency is widespread even in our sunny climate, because indoor lifestyles limit sun exposure. If your child is often tired or has bone or muscle aches, ask your doctor about a simple blood test before supplementing.',
+          'Iron should never be given "just in case" — too much is harmful. Confirm deficiency with a test first.',
+          'Bring your child\'s health question to any Clinix branch. Our pharmacists will tell you honestly whether a supplement is worth it — and which formulation suits your child\'s age.'
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('newsGrid');
+    const featuredWrap = document.getElementById('featuredWrap');
+    let activeCat = 'all';
+
+    function renderNews() {
+      const rows = ARTICLES.map((a, i) => ({ ...a, idx: i }))
+        .filter(a => activeCat === 'all' || a.cat === activeCat);
+      const feat = rows.find(a => a.featured) || rows[0];
+      const rest = rows.filter(a => feat && a.idx !== feat.idx);
+
+      featuredWrap.innerHTML = feat ? `
+        <article class="card featured-post" data-idx="${feat.idx}">
+          <div class="fimg"><img src="${feat.img}" alt="${feat.title}" loading="lazy"></div>
+          <div class="fbody">
+            <div class="post-meta"><span class="post-tag">${CAT_LABELS[feat.cat]}</span><span>${feat.date}</span></div>
+            <h2>${feat.title}</h2>
+            <p>${feat.excerpt}</p>
+            <span class="read-more">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </article>` : '';
+
+      grid.innerHTML = rest.map(a => `
+        <article class="card news-card" data-idx="${a.idx}">
+          <div class="nimg"><img src="${a.img}" alt="${a.title}" loading="lazy"></div>
+          <div class="nbody">
+            <div class="post-meta"><span class="post-tag">${CAT_LABELS[a.cat]}</span><span>${a.date}</span></div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <span class="read-more">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </article>`).join('');
+
+      document.querySelectorAll('[data-idx]').forEach(card =>
+        card.addEventListener('click', () => openReader(+card.dataset.idx))
+      );
+    }
+
+    // Category filter
+    document.querySelectorAll('#newsFilter .chip').forEach(chip =>
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#newsFilter .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCat = chip.dataset.cat;
+        renderNews();
+      })
+    );
+
+    // Reader modal
+    const reader = document.getElementById('reader');
+    function openReader(i) {
+      const a = ARTICLES[i];
+      document.getElementById('readerImg').src = a.img;
+      document.getElementById('readerImg').alt = a.title;
+      document.getElementById('readerTag').textContent = CAT_LABELS[a.cat];
+      document.getElementById('readerDate').textContent = a.date;
+      document.getElementById('readerTitle').textContent = a.title;
+      document.getElementById('readerText').innerHTML = a.body.map(p => `<p>${p}</p>`).join('');
+      reader.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeReader() {
+      reader.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('readerClose').addEventListener('click', closeReader);
+    document.getElementById('readerBackdrop').addEventListener('click', closeReader);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReader(); });
+
+    // Newsletter (front-end demo)
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showToast('Thank you! You\'re subscribed to Clinix health tips.');
+      e.target.reset();
+    });
+
+    renderNews();
+  </script>
+</body>
+</html>
