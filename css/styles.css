@@ -107,15 +107,27 @@ section { position: relative; }
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  transition: background 0.35s, box-shadow 0.35s, height 0.35s;
+  transition: box-shadow 0.35s, height 0.35s;
+}
+/* Glass background lives on a pseudo-element: backdrop-filter on the header
+   itself would become the containing block for the fixed mobile menu drawer,
+   trapping and clipping it inside the header bar (visible on iOS). */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  transition: background 0.35s;
 }
 .site-header.scrolled {
-  background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 8px 30px -12px rgba(14, 19, 48, 0.14);
   height: 66px;
+}
+.site-header.scrolled::before {
+  background: rgba(255, 255, 255, 0.92);
 }
 .nav-inner {
   width: 100%;
